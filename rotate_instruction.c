@@ -1,19 +1,25 @@
 #include "push_swap.h"
+#include "instructions.h"
 
-
-t_list *ra(t_list *a_list)
+void ra(t_list *a_stack)
 {
-
+	int n = stack_pop_left(a_stack);
+	stack_push_right(a_stack, n);
+	write(1, "ra\n", 3);
 }
 
-
-t_list *rb(t_list *b_list)
+void rb(t_list *b_stack)
 {
-
+	int n = stack_pop_left(b_stack);
+	stack_push_right(b_stack, n);
+	write(1, "rb\n", 3);
 }
 
-
-t_list *rr(t_list *a_list, t_list *b_list)
+void rr(t_list *a_stack, t_list *b_stack)
 {
-
+	int n = stack_pop_left(a_stack);
+	stack_push_right(a_stack, n);
+	n = stack_pop_left(b_stack);
+	stack_push_right(b_stack, n);
+	write(1, "rr\n", 3);
 }

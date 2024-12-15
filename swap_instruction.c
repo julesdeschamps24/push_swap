@@ -1,22 +1,31 @@
 #include "push_swap.h"
+#include <unistd.h>
 
-t_list *sa(t_list *a_list)
+void swap(t_list *stack)
 {
 	int tmp;
 
-	tmp = a_list->tab[0];
-	a_list->tab[0] = a_list->tab[1];
-	a_list->tab[1] = tmp;
-
-	return (a_list);
-}
-
-t_list *sb(t_list *b_list)
-{
+	tmp = stack->nb[0];
+	stack->nb[0] = stack->nb[1];
+	stack->nb[1] = tmp;
 
 }
 
-t_list *ss(t_list *a_list, t_list *b_list)
+void sa(t_list *a)
 {
+	swap(a);
+	write(1, "sa\n", 3);
+}
 
+void sb(t_list *b)
+{
+	swap(b);
+	write(1, "sb\n", 3);
+}
+
+void ss(t_list *a, t_list *b)
+{
+	swap(a);
+	swap(b);
+	write(1, "ss\n", 3);
 }

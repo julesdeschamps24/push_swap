@@ -1,11 +1,12 @@
 CC=clang
 NAME = push_swap
-SRCS = main.c swap_instruction.c push_instruction.c rotate_instruction.c reverse_rotate_instruction.c
+SRCS = main.c swap_instruction.c push_instruction.c rotate_instruction.c reverse_rotate_instruction.c instructions_utils.c redirection.c special_cases.c
 HEADER =
 OBJS = $(SRCS:.c=.o)
 LDFLAGS = 
-CFLAGS = -Wall -Wextra -I libft/ # TODO remettre werror
+CFLAGS = -Wall -Wextra -I libft/ -g # TODO remettre werror
 
+ARGS ?= "2" "1" "3" "6" "5" "8"
 LIBFT=libft/libft.a
 
 all:$(NAME)
@@ -28,12 +29,14 @@ clean:
 	rm -f $(OBJS)
 	make -C libft fclean
 
-run: 
-	# ./$(NAME) $(ARGS)
-	cc push_instruction.c -fsanitize=address -g
-	./a.out $(ARGS)
+run: all
+	./$(NAME) $(ARGS)
 
+run2: LDFLAGS += -fsanitize=address
 run2: all
+	./$(NAME) $(ARGS)
+
+run3: all
 	valgrind --show-leak-kinds=all --leak-check=full ./$(NAME) $(ARGS)  
 
 re: fclean all

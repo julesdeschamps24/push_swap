@@ -6,41 +6,75 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/29 22:55:14 by judescha          #+#    #+#             */
-/*   Updated: 2024/12/11 19:43:45 by judescha         ###   ########.fr       */
+/*   Updated: 2024/12/15 01:01:54 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include "libft/libft.h"
-#include <stdlib.h>
+#include "instructions.h"
 
 int main(int ac, char **av)
 {
 	int i;
-	t_list **n_list;
-
-
-	i =	1;
-	n_list =(t_list **)malloc(sizeof(t_list *) * 2);
-	if(!n_list)
-		return 1;
-	n_list[0] = malloc(sizeof(t_list));
-	if(!n_list[0])
-		return 1;
-	n_list[0]->size = ac - 1;
-	n_list[0]->tab =(int *)malloc(sizeof(int) * n_list[0]->size); 
-	while(av[i])
+	t_list *a_stack;
+	t_list *b_stack;
+	
+	i = 1;
+	a_stack = new_stack(ac-1);
+	b_stack	= new_stack(ac-1);
+	while(i < ac)
 	{
-		n_list[0]->tab[i-1] = atoi(av[i]);
+		stack_push_right(a_stack, atoi(av[i]));
 		i++;
 	}
-	i = 0;
-	n_list[0] = sa(n_list[0]);
-	while (i < n_list[0]->size)
-	{
-		printf("%d\n", n_list[0]->tab[i]);
-		i++;
-	}
+	stack_router(a_stack, b_stack);
+	// print_stack(a_stack);
+	// print_stack(b_stack);
+	// printf("\n");
+// 
+	// ra(a_stack);
+// 
+	// print_stack(a_stack);
+	// print_stack(b_stack);
+	// printf("\n");
+// 
+	// pb(a_stack, b_stack);
+	// pb(a_stack, b_stack);
+	// pb(a_stack, b_stack);
+// 
+	// print_stack(a_stack);
+	// print_stack(b_stack);
+	// printf("\n");
+// 
+	// ra(a_stack);
+	// rb(b_stack);
+// 
+	// print_stack(a_stack);
+	// print_stack(b_stack);
+	// printf("\n");
+// 
+	// rrr(a_stack, b_stack);
+// 
+	// print_stack(a_stack);
+	// print_stack(b_stack);
+	// printf("\n");
+	// 
+	// sa(a_stack);
+// 
+	// print_stack(a_stack);
+	// print_stack(b_stack);
+	// printf("\n");
+// 
+	// pa(a_stack, b_stack);
+	// pa(a_stack, b_stack);
+	// pa(a_stack, b_stack);
+// 
+	// print_stack(a_stack);
+	// print_stack(b_stack);
+	// printf("\n");
+	
+	free_stack(a_stack);
+	free_stack(b_stack);
 }
 
 
