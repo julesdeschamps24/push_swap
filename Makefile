@@ -39,6 +39,15 @@ run2: all
 run3: all
 	valgrind --show-leak-kinds=all --leak-check=full ./$(NAME) $(ARGS)  
 
+visua: all
+	./push_swap-testeur-max/tester_push_swap --gui
+
+10: all
+	./push_swap-testeur-max/tester_push_swap 10
+
+100: all
+	./push_swap-testeur-max/tester_push_swap 100
+
 re: fclean all
 
 .PHONY: all fclean clean run run2 re
