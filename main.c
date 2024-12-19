@@ -6,7 +6,7 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/29 22:55:14 by judescha          #+#    #+#             */
-/*   Updated: 2024/12/17 00:02:45 by judescha         ###   ########.fr       */
+/*   Updated: 2024/12/17 07:24:15 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,55 +18,7 @@
 #include <stdlib.h>
 #include <stdbool.h>
 
-
-bool	is_sored(t_list *a, int size)
-{
-	int	i;
-
-	i = 0;
-	if(a->size < size)
-		return false;
-	if (a->nb[i] < a->nb[i+1])
-		return false;
-	while(i < size - 1)
-	{
-		{
-			if (a->nb[i] < a->nb[i+1])
-				return false;
-		}
-		i++;
-	}
-	return true;
-}
-
-t_list *sorted_lst(t_list *a)
-{
-	int		i; 
-	int		tmp;
-	t_list	*sorted;
-
-	i = 0;
-	sorted = new_stack(a->size);
-	sorted->size = a->size;
-	memcpy(sorted->nb, a->nb, sizeof(int) * a->size);
-	// print_stack(sorted);
-	while (!(is_sored(sorted, a->size)))
-	{
-		if(i == a->size-1)
-			i = 0;
-		if(sorted->nb[i] < sorted->nb[i+1])
-		{
-			tmp = sorted->nb[i];
-			sorted->nb[i] = sorted->nb[i+1];
-			sorted->nb[i+1] = tmp;
-		}
-		i++;
-	}
-	printf("SORTED: ");
-	print_stack(sorted);
-	return (sorted);
-}
-
+// pour overflow comp atoi atol
 
 int main(int ac, char **av)
 {

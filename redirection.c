@@ -7,7 +7,7 @@
 #include <unistd.h>
 #include <stdbool.h>
 
-// a supprimer
+// a supprimer //TODO
 void print_all(t_list *a, t_list *b)
 {
 		print_stack(a);
@@ -84,65 +84,7 @@ t_list *sorted_list(t_list *a)
 	return (sorted);
 }
 
-t_list *new_chunk(t_list *sorted)
-{
-	t_list *chunk;
-	int size_need;
-	int i;
 
-	i = 0;
-	if(sorted->size > 4)
-	{
-		size_need = sorted->size % 5;
-		size_need += sorted->size / 5;
-	}
-	else
-		size_need = sorted->size;
-	chunk = new_stack(size_need);
-	chunk->size = size_need;
-	while(i < size_need)
-	{
-		chunk->nb[i] = sorted->nb[sorted->size-1];
-		i++;
-		sorted->size--;
-	}
-	return (chunk);
-}
-
-bool strintchr(t_list *chunk, int nb)
-{
-	int i;
-
-	i = 0;
-	while(i < chunk->size)
-	{
-		if(chunk->nb[i] == nb)
-		{
-			memmove(&chunk->nb[i], &chunk->nb[i+1], sizeof(int) * (chunk->size-i-1));
-			chunk->size--;
-			return true;
-		}
-		i++;
-	}
-	return false;
-}
-
-void send_chunk(t_list *a, t_list *b, t_list *chunk)
-{
-	int i;
-
-	i = 0;
-	while(i <= a->size)
-	{
-		if(strintchr(chunk, a->nb[0]))
-		{
-			i = 0;
-			pb(a, b);
-		}
-		ra(a);
-		i++;
-	}
-}
 
 void order_b(t_list *a, t_list *b, t_list *chunk)
 {
@@ -157,14 +99,17 @@ void order_b(t_list *a, t_list *b, t_list *chunk)
 			pa(a, b);
 			i = 0;
 		}
-		// print_all(a, b);
-		// printf("chunk :");
-		// print_stack(chunk);
 		if(b->size != 0)
 			rb(b);
 		i++;
 	}
 }
+
+// typedef struct s_upper_pos
+// {
+	// int nb;
+	// int pos;
+// } t_upper_pos;
 
 int is_upper(t_list *b)
 {
@@ -179,15 +124,25 @@ int is_upper(t_list *b)
 			upper = b->nb[i];
 		i++;
 	}
+	// savoir si upper est UP ou DOWN
 	return (upper);
 }
+
+enum where
+{
+	UP = 0,
+	DOWN = 1,
+};
 
 void push_b(t_list *a, t_list *b)
 {
 	int upper;
 	int i;
+	enum where pos;
+	t_list *sorted;
 
 	i = 0;
+	sorted = sorted_list(b);
 	while(b->size > 0)
 	{
 		upper = is_upper(b);
@@ -197,20 +152,26 @@ void push_b(t_list *a, t_list *b)
 		}
 		else
 		{
+			while (i > 0)
+			{
+				rrb(b);
+				i--;
+				if(b->nb[0] == upper)
+					break;
+			}
+			if(b->nb[1] == upper)
+				sb(b);
 			while (b->nb[0] != upper)
 			{
 				rb(b);
 				i++;
 			}
 			pa(a, b);
-			while (i > 0)
-			{
-				rrb(b);
-				i--;
-			}
 		}
 	}
+	free_stack(sorted);
 }
+
 
 void	stack_router(t_list *a, t_list *b)
 {
@@ -221,67 +182,16 @@ void	stack_router(t_list *a, t_list *b)
 	total_size = a->size;
 	sorted = sorted_list(a);
 	chunk = new_chunk(sorted);
-	// for (int i = 0; i != 16; i++)
-	// while(a->size > index d'a peu pres 20% de la stack) puis while is sorted
-	// while(!(is_sorted(a, total_size)))
-	while (a->size != 0)
-	{
-		// printf("chunk");
-		// print_stack(chunk);
-		// print_all(a, b);
-		if(chunk->size == 0)
-		{
-			free_stack(chunk);
-			chunk = new_chunk(sorted);
-		}
-		while(strintchr(chunk, a->nb[0]))
-			pb(a, b);
-
-		//light opti
-		if(strintchr(chunk, a->nb[a->size-1]))
-		{
-			rra(a);
-			pb(a, b);
-		}
-
-		if(a->nb[0] > a->nb[1])
-		{
-			// a verifier
-			if(a->nb[0] < a->nb[1])
-			{
-				ss(a, b);
-				rr(a, b);
-			}
-			else
-			{
-				sa(a);
-				ra(a);
-			}
-		}
-		if(a->nb[0] < a->nb[1])
-			ra(a);
-
-		// if(a->nb[0])
-		// send_chunk(a, b, chunk);
-		// order_b(a, b, chunk);
-
-		// {
-			// special_cases;
-		// }
-		// ra(a);
-	// }
-	// while (!(is_sorted(a, b)))
-		// i++;
-	// {
-	}
+	init_b(a, b, chunk, sorted);
 	push_b(a, b);
 	// printf("chunk");
 	// print_stack(chunk);
 	// print_all(a, b);
 	// print_stack(a);
-	free_stack(chunk);
 	free_stack(sorted);
 }
+
+//TODO faire butterfly comme sur ytb
 
 // void sort(t_list *a_stack, t_list *b_stack)
 // {

@@ -1,6 +1,6 @@
 CC=clang
 NAME = push_swap
-SRCS = main.c swap_instruction.c push_instruction.c rotate_instruction.c reverse_rotate_instruction.c instructions_utils.c redirection.c special_cases.c
+SRCS = main.c swap_instruction.c push_instruction.c rotate_instruction.c reverse_rotate_instruction.c instructions_utils.c redirection.c special_cases.c init_b.c
 HEADER =
 OBJS = $(SRCS:.c=.o)
 LDFLAGS = 
