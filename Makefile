@@ -1,53 +1,60 @@
-CC=clang
 NAME = push_swap
-SRCS = main.c swap_instruction.c push_instruction.c rotate_instruction.c reverse_rotate_instruction.c instructions_utils.c redirection.c special_cases.c init_b.c
-HEADER =
-OBJS = $(SRCS:.c=.o)
-LDFLAGS = 
-CFLAGS = -Wall -Wextra -I libft/ -g # TODO remettre werror
+B_NAME = checker
 
-ARGS ?= "2" "1" "3" "6" "5" "8"
-LIBFT=libft/libft.a
+CC = cc
+CFLAGS = -Wall -Wextra -Werror -I libft -I includes
 
-all:$(NAME)
+LIBFT_DIR = libft/
+SRC_DIR = src/
+BNS_DIR = bonus/
 
+LIBFT = $(LIBFT_DIR)libft.a
+SRC = init_b.c instructions_utils.c main.c parsing.c parsing_2.c parsing_3.c push_b.c push_instruction.c redirection.c reverse_rotate_instruction.c rotate_instruction.c special_sort.c swap_instruction.c utils.c
+B_SRC = instructions_utils_bonus.c main_bonus.c parsing_2_bonus.c parsing_3_bonus.c parsing_bonus.c push_instruction_bonus.c reverse_rotate_instruction_bonus.c rotate_instruction_bonus.c swap_instruction_bonus.c take_instructions_bonus.c check_sort_bonus.c
 
-$(LIBFT):
-	make -C libft
+OBJ = $(SRC:.c=.o)
+B_OBJ = $(B_SRC:.c=.o)
+
+SRCS = $(addprefix $(SRC_DIR), $(SRC))
+OBJS = $(addprefix $(SRC_DIR), $(OBJ))
+B_SRCS = $(addprefix $(BNS_DIR), $(B_SRC))
+B_OBJS = $(addprefix $(BNS_DIR), $(B_OBJ))
+
+all: $(NAME)
+
+bonus: $(B_NAME)
+
+tester:
+	git clone git@gitlab.com:nda-cunh/push_swap-testeur-max.git tester
 
 $(NAME): $(OBJS) $(LIBFT)
-	$(CC) $(OBJS) $(LDFLAGS) $(LIBFT) -o $(NAME)
+	$(CC) $(CFLAGS) $(OBJS) $(LIBFT) -o $(NAME)
 
-%.o : %.c $(HEADER)
-	$(CC) $(CFLAGS) $< -c -o $@
+$(B_NAME): $(B_OBJS) $(LIBFT)
+	$(CC) $(CFLAGS) $(B_OBJS) $(LIBFT) -o $(B_NAME)
 
-fclean: clean
-	rm -f $(OBJS) $(NAME)
-	make -C libft fclean
+$(SRC_DIR)%.o: $(SRC_DIR)%.c
+	$(CC) $(CFLAGS) -c $< -o $@
 
+$(BNS_DIR)%.o: $(BNS_DIR)%.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(LIBFT): 
+	make -sC libft
+
+tclean:
+	rm -rf tester
+	rm -rf visualizer
 clean:
-	rm -f $(OBJS)
-	make -C libft fclean
+	rm -f $(OBJS) $(B_OBJS)
+	make fclean -sC $(LIBFT_DIR)
 
-run: all
-	./$(NAME) $(ARGS)
-
-run2: LDFLAGS += -fsanitize=address
-run2: all
-	./$(NAME) $(ARGS)
-
-run3: all
-	valgrind --show-leak-kinds=all --leak-check=full ./$(NAME) $(ARGS)  
-
-visua: all
-	./push_swap-testeur-max/tester_push_swap --gui
-
-10: all
-	./push_swap-testeur-max/tester_push_swap 10
-
-100: all
-	./push_swap-testeur-max/tester_push_swap 100
+fclean: 
+	rm -f $(OBJS) $(B_OBJS) $(NAME) $(B_NAME)
+	make fclean -sC $(LIBFT_DIR)
 
 re: fclean all
 
-.PHONY: all fclean clean run run2 re
+bre: fclean bonus
+
+.PHONY: all bonus tester clean tclean fclean re bre
